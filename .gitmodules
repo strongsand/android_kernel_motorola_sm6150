@@ -1,4 +1,4 @@
 [submodule "KernelSU"]
 	path = KernelSU
-	url = https://github.com/manipvlator/KernelSU
-	branch = main
+	url = https://github.com/strongsand/KernelSU
+	branch = WabiSabi
