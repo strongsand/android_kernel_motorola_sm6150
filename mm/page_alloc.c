@@ -317,7 +317,7 @@ compound_page_dtor * const compound_page_dtors[] = {
  */
 int min_free_kbytes = 1024;
 int user_min_free_kbytes = -1;
-int watermark_scale_factor = 35;
+int watermark_scale_factor = 15;
 
 /*
  * Extra memory for the system to try freeing. Used to temporarily
@@ -7322,8 +7322,8 @@ int __meminit init_per_zone_wmark_min(void)
 
 	if (new_min_free_kbytes > user_min_free_kbytes) {
 		min_free_kbytes = new_min_free_kbytes;
-		if (min_free_kbytes < 128)
-			min_free_kbytes = 128;
+		if (min_free_kbytes < 49152)
+			min_free_kbytes = 49152;
 		if (min_free_kbytes > 65536)
 			min_free_kbytes = 65536;
 	} else {
