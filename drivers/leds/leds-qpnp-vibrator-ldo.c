@@ -149,19 +149,28 @@ static inline int qpnp_vib_ldo_enable(struct vib_ldo_chip *chip, bool enable)
 	if (ret < 0) {
 		pr_err("Program Vibrator LDO %s is failed, ret=%d\n",
 			enable ? "enable" : "disable", ret);
-		return ret;
+		goto rollback_actuator;
 	}
 
 	if (enable) {
 		ret = qpnp_vib_ldo_poll_status(chip);
 		if (ret < 0) {
 			pr_err("Vibrator LDO status polling timedout\n");
-			return ret;
+			goto rollback_actuator;
 		}
 	}
 
 	chip->vib_enabled = enable;
 
+	return ret;
+
+rollback_actuator:
+#ifdef CONFIG_AF_NOISE_ELIMINATION
+	if (enable && mot_actuator_started) {
+		mot_actuator_on_vibrate_stop();
+		mot_actuator_started = 0;
+	}
+#endif
 	return ret;
 }
 
