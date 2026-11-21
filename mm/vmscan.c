@@ -2376,7 +2376,7 @@ static void get_scan_count(struct lruvec *lruvec, struct mem_cgroup *memcg,
 #endif /* CONFIG_OPLUS_MM_HACKS */
 
 #ifdef CONFIG_OPLUS_MM_HACKS
-	if (!current_is_kswapd())
+	if (global_reclaim(sc) && !current_is_kswapd())
 		swappiness = direct_vm_swappiness;
 	if (!sc->may_swap || (mem_cgroup_get_nr_swap_pages(memcg) <= totalswap>>6)) {
 #else
