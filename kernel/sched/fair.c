@@ -11422,7 +11422,8 @@ no_move:
 			 * only after active load balance is finished.
 			 */
 			if (!busiest->active_balance &&
-			    !cpu_isolated(cpu_of(busiest))) {
+			    !cpu_isolated(cpu_of(busiest)) &&
+			    busiest->curr->on_rq) {
 				busiest->active_balance = 1;
 				busiest->push_cpu = this_cpu;
 				active_balance = 1;
